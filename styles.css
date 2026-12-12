@@ -1,0 +1,811 @@
+/* ==========================================================================
+   PALETA 60-30-10 (Regla obligatoria HCI)
+   - 60% Dominante: Blanco (#FFFFFF)
+   - 30% Secundario: Verde gris claro (#E4ECE6)
+   - 10% Acento: Verde Planta (#2E7D32) — principalmente botones y resaltados
+   ========================================================================== */
+:root {
+  /* Colores principales 60-30-10 */
+  --color-bg-60: #ffffff;
+  --color-surface-30: #e4ece6;
+  --color-accent-10: #2e7d32;
+
+  /* Derivaciones tonales de la misma paleta para accesibilidad y contraste */
+  --color-surface-30-soft: #f2f6f3;
+  --color-surface-30-border: #c6d4ca;
+  --color-accent-10-hover: #246427;
+  --color-accent-10-tint: #d8ecd9;
+
+  /* Tipografía de alto contraste (WCAG AA) */
+  --color-text-primary: #1b281f;
+  --color-text-secondary: #4e5f53;
+  --color-ghost-bg: #f1f2f1;
+  --color-ghost-border: #b8c0ba;
+  --color-ghost-text: #7a857d;
+
+  /* Espaciado, radios y sombras */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(27, 40, 31, 0.06);
+  --shadow-md: 0 8px 24px rgba(27, 40, 31, 0.12);
+  --topbar-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--color-bg-60);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-accent-10);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR PERSISTENTE
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface-30);
+  border-bottom: 1px solid var(--color-surface-30-border);
+  height: var(--topbar-height);
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent-10);
+  flex-shrink: 0;
+}
+
+.screen-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  border: 1.5px solid var(--color-accent-10);
+  background-color: var(--color-bg-60);
+  color: var(--color-accent-10);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--color-accent-10-tint);
+}
+
+.nav-btn.is-active {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+}
+
+.profile-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-surface-30-border);
+  background-color: var(--color-bg-60);
+  color: var(--color-accent-10);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.profile-btn:hover {
+  background-color: var(--color-surface-30-soft);
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y PANTALLAS
+   ========================================================================== */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 96px;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+.section-intro {
+  margin-bottom: 22px;
+}
+
+.section-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   PANTALLA 1: MIS CULTIVOS (Grid de 4 columnas)
+   ========================================================================== */
+.crops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.crop-card {
+  background-color: var(--color-bg-60);
+  border: 1.5px solid var(--color-surface-30-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Parte 1 (Superior): Nombre de la planta */
+.crop-card-header {
+  background-color: var(--color-surface-30);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-surface-30-border);
+}
+
+.crop-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+/* Parte 2 (Medio, más grande): Imagen de la planta */
+.crop-card-media {
+  background-color: var(--color-surface-30-soft);
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.crop-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Parte 3 (Inferior): Dos botones (Detalles y Ver cuidados) */
+.crop-card-actions {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: var(--color-bg-60);
+  border-top: 1px solid var(--color-surface-30-border);
+}
+
+.btn {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-30);
+  color: var(--color-text-primary);
+  border-color: var(--color-surface-30-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-30-border);
+}
+
+.btn-primary {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-10-hover);
+}
+
+/* Lista breve desplegable de "Ver cuidados" */
+.care-panel {
+  background-color: var(--color-surface-30-soft);
+  border-top: 1px dashed var(--color-surface-30-border);
+  padding: 12px 16px;
+  font-size: 0.86rem;
+}
+
+.care-panel[hidden] {
+  display: none;
+}
+
+.care-panel-title {
+  font-weight: 700;
+  color: var(--color-accent-10);
+  margin-bottom: 6px;
+}
+
+.care-list {
+  padding-left: 18px;
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Bloque Ghost en gris (+) sin funcionalidad */
+.crop-card-ghost {
+  min-height: 282px;
+  background-color: var(--color-ghost-bg);
+  border: 2px dashed var(--color-ghost-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-ghost-text);
+  cursor: default;
+  user-select: none;
+}
+
+.ghost-plus {
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.ghost-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Botón flotante redondo de IA (estrella Gemini) */
+.fab-ai {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 90;
+}
+
+.fab-ai:hover {
+  background-color: var(--color-accent-10-hover);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   PANTALLA 2: MI TIMELINE (Único, centrado, de derecha a izquierda)
+   ========================================================================== */
+.timeline-wrapper {
+  min-height: calc(100vh - var(--topbar-height) - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.timeline-header {
+  text-align: center;
+}
+
+.timeline-heading {
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+.timeline-direction-hint {
+  color: var(--color-text-secondary);
+  font-size: 0.94rem;
+}
+
+.timeline-stage {
+  position: relative;
+  background-color: var(--color-surface-30-soft);
+  border: 1.5px solid var(--color-surface-30-border);
+  border-radius: var(--radius-lg);
+  padding: 76px 32px 64px;
+  overflow-x: auto;
+}
+
+/* Línea central horizontal con flecha a la izquierda */
+.timeline-track-line {
+  position: absolute;
+  left: 42px;
+  right: 42px;
+  top: 50%;
+  height: 4px;
+  background-color: var(--color-surface-30-border);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.timeline-arrow-left {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 14px solid var(--color-accent-10);
+}
+
+/* row-reverse coloca el primer elemento (Preparaste la tierra) a la DERECHA
+   y el último elemento (Cosecha) a la IZQUIERDA */
+.timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-width: 820px;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.timeline-node-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.timeline-node-btn:hover .timeline-event-label {
+  color: var(--color-accent-10);
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-60);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-surface-30-border);
+}
+
+/* Extremos: Preparaste la tierra (inicio) y Cosecha (fin) */
+.marker-endpoint {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-bg-60);
+  border: 5px solid var(--color-accent-10);
+  box-shadow: 0 0 0 4px var(--color-surface-30);
+}
+
+.timeline-item.is-future .marker-endpoint {
+  border-style: dashed;
+  border-width: 3px;
+}
+
+/* Pequeños triángulos intermedios */
+.marker-triangle {
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 19px solid var(--color-text-secondary);
+  transition: transform 0.2s ease, border-bottom-color 0.2s ease;
+}
+
+.timeline-node-btn:hover .marker-triangle {
+  transform: scale(1.18);
+  border-bottom-color: var(--color-accent-10);
+}
+
+/* Triángulo resaltado "Hoy" */
+.timeline-item.is-today .marker-triangle {
+  border-left-width: 15px;
+  border-right-width: 15px;
+  border-bottom-width: 26px;
+  border-bottom-color: var(--color-accent-10);
+  filter: drop-shadow(0 0 6px rgba(46, 125, 50, 0.45));
+}
+
+.timeline-item.is-today .timeline-event-label {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.timeline-item.is-today .timeline-date {
+  border-color: var(--color-accent-10);
+  color: var(--color-accent-10);
+}
+
+.timeline-event-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+  max-width: 130px;
+}
+
+.timeline-detail {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+  background-color: var(--color-bg-60);
+  border: 1.5px solid var(--color-surface-30-border);
+  border-left: 5px solid var(--color-accent-10);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-10);
+  background-color: var(--color-surface-30);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.timeline-detail h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.timeline-detail p {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   PANTALLA 3: CHATBOT IA (Estilo WhatsApp)
+   ========================================================================== */
+.chat-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  height: calc(100vh - var(--topbar-height) - 70px);
+  min-height: 500px;
+  background-color: var(--color-surface-30);
+  border: 1.5px solid var(--color-surface-30-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.chat-header {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.chat-bot-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.chat-bot-status {
+  font-size: 0.82rem;
+  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #a5f3ab;
+  display: inline-block;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--color-surface-30-soft);
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 76%;
+}
+
+.message-row.is-bot {
+  align-self: flex-start;
+}
+
+.message-row.is-user {
+  align-self: flex-end;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.94rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.message-row.is-bot .message-bubble {
+  background-color: var(--color-bg-60);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-surface-30-border);
+  border-top-left-radius: 4px;
+}
+
+.message-row.is-user .message-bubble {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+  border-top-right-radius: 4px;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+/* Explicabilidad Human-AI Interaction */
+.explain-toggle {
+  background: none;
+  border: none;
+  color: var(--color-accent-10);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.explain-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-30);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.explain-box[hidden] {
+  display: none;
+}
+
+.voice-banner {
+  background-color: var(--color-accent-10-tint);
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-surface-30-border);
+  padding: 8px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice-banner[hidden] {
+  display: none;
+}
+
+.voice-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent-10);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Barra inferior de texto + voz + enviar */
+.chat-input-bar {
+  background-color: var(--color-surface-30);
+  border-top: 1px solid var(--color-surface-30-border);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-input {
+  flex: 1;
+  background-color: var(--color-bg-60);
+  border: 1.5px solid var(--color-surface-30-border);
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-size: 0.94rem;
+  color: var(--color-text-primary);
+}
+
+.chat-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.voice-btn {
+  background-color: var(--color-bg-60);
+  color: var(--color-accent-10);
+  border: 1.5px solid var(--color-accent-10);
+}
+
+.voice-btn:hover {
+  background-color: var(--color-accent-10-tint);
+}
+
+.voice-btn.is-listening {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+}
+
+.send-btn {
+  background-color: var(--color-accent-10);
+  color: var(--color-bg-60);
+}
+
+.send-btn:hover {
+  background-color: var(--color-accent-10-hover);
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .crops-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .topbar-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .topbar-title-group {
+    min-width: auto;
+  }
+
+  .crops-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .message-row {
+    max-width: 90%;
+  }
+}

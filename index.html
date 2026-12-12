@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma web para la gestión de cultivos en un huerto comunitario con asistente IA." />
+  <title>Huerto Comunitario — Mis Cultivos</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Barra superior persistente en todas las pantallas -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-title-group">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 id="screen-title" class="screen-title">Mis Cultivos</h1>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Navegación principal">
+        <button
+          type="button"
+          class="nav-btn is-active"
+          data-target="cultivos"
+          aria-current="page"
+        >
+          Mis Cultivos
+        </button>
+        <button
+          type="button"
+          class="nav-btn"
+          data-target="timeline"
+        >
+          Mi Timeline
+        </button>
+        <button
+          type="button"
+          class="nav-btn"
+          data-target="chatbot"
+        >
+          ChatBot IA
+        </button>
+      </nav>
+
+      <!-- Botón de perfil decorativo (sin acción requerida) -->
+      <button
+        type="button"
+        class="profile-btn"
+        aria-label="Perfil de usuario"
+        title="Perfil de usuario"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="main-content">
+    <!-- =====================================================
+         PANTALLA 1: MIS CULTIVOS (Vista inicial)
+    ====================================================== -->
+    <section
+      id="screen-cultivos"
+      class="screen is-active"
+      aria-labelledby="screen-title"
+    >
+      <div class="section-intro">
+        <p class="section-subtitle">
+          Parcela Comunitaria Norte · Gestiona tus plantas y revisa sus cuidados rápidos.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de 4 columnas renderizada dinámicamente + bloque ghost -->
+      <div id="crops-grid" class="crops-grid" aria-label="Listado de cultivos"></div>
+
+      <!-- Botón flotante redondo con estrella IA tipo Gemini -->
+      <button
+        type="button"
+        id="fab-ai-btn"
+        class="fab-ai"
+        aria-label="Abrir ChatBot IA"
+        title="Consultar al ChatBot IA"
+      >
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
+          <path d="M12 2C12.9 7.1 16.9 11.1 22 12C16.9 12.9 12.9 16.9 12 22C11.1 16.9 7.1 12.9 2 12C7.1 11.1 11.1 7.1 12 2Z" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 2: MI TIMELINE (Derecha a Izquierda)
+    ====================================================== -->
+    <section
+      id="screen-timeline"
+      class="screen"
+      aria-label="Mi Timeline del cultivo"
+      hidden
+    >
+      <div class="timeline-wrapper">
+        <div class="timeline-header">
+          <h2 class="timeline-heading">Progreso del Cultivo Comunitario</h2>
+          <p class="timeline-direction-hint">
+            Lectura de <strong>derecha a izquierda</strong>: desde la preparación de la tierra hasta la cosecha proyectada.
+          </p>
+        </div>
+
+        <div class="timeline-stage" role="region" aria-label="Línea de tiempo de derecha a izquierda">
+          <!-- Flecha visual indicando flujo de derecha a izquierda -->
+          <div class="timeline-track-line" aria-hidden="true">
+            <span class="timeline-arrow-left"></span>
+          </div>
+
+          <!-- Lista cronológica renderizada visualmente de derecha a izquierda con row-reverse -->
+          <ol id="timeline-list" class="timeline-list"></ol>
+        </div>
+
+        <!-- Panel de detalle interactivo al seleccionar un hito -->
+        <aside id="timeline-detail" class="timeline-detail" aria-live="polite">
+          <span class="detail-badge">Hito actual</span>
+          <h3 id="timeline-detail-title">Hoy — Seguimiento del huerto</h3>
+          <p id="timeline-detail-desc">
+            Selecciona cualquier triángulo o punto del timeline para ver el registro breve de esa fecha.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 3: CHATBOT IA (Estilo mensajería WhatsApp)
+    ====================================================== -->
+    <section
+      id="screen-chatbot"
+      class="screen"
+      aria-label="Asistente ChatBot IA"
+      hidden
+    >
+      <div class="chat-shell">
+        <div class="chat-header">
+          <div class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 2C12.9 7.1 16.9 11.1 22 12C16.9 12.9 12.9 16.9 12 22C11.1 16.9 7.1 12.9 2 12C7.1 11.1 11.1 7.1 12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="chat-bot-name">Asistente Huerto IA</h2>
+            <p class="chat-bot-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              En línea · Recomendaciones orientativas para tus cultivos
+            </p>
+          </div>
+        </div>
+
+        <!-- Mensajes -->
+        <div
+          id="chat-messages"
+          class="chat-messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Historial de conversación"
+        ></div>
+
+        <!-- Aviso de modo voz activo -->
+        <div id="voice-banner" class="voice-banner" hidden role="status" aria-live="polite">
+          <span class="voice-pulse" aria-hidden="true"></span>
+          <span>Modo de voz activo: escuchando consulta... (haz clic en el micrófono para detener)</span>
+        </div>
+
+        <!-- Barra inferior estilo WhatsApp -->
+        <form id="chat-form" class="chat-input-bar" autocomplete="off">
+          <label for="chat-input" class="sr-only">Escribe un mensaje para el asistente</label>
+          <input
+            id="chat-input"
+            type="text"
+            class="chat-input"
+            placeholder="Escribe una consulta sobre tus cultivos..."
+            required
+          />
+
+          <button
+            type="button"
+            id="voice-btn"
+            class="chat-icon-btn voice-btn"
+            aria-label="Activar modo de voz"
+            aria-pressed="false"
+            title="Activar modo de voz"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="22"></line>
+              <line x1="8" y1="22" x2="16" y2="22"></line>
+            </svg>
+          </button>
+
+          <button
+            type="submit"
+            class="chat-icon-btn send-btn"
+            aria-label="Enviar mensaje"
+            title="Enviar mensaje"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>
